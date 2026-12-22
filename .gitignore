@@ -1,0 +1,6 @@
+# Isi kado versi polos TIDAK boleh masuk repo publik: yang di-commit hanya versi terenkripsi.
+# Buka/kunci dengan: node tools/lock.js unlock|lock <folder-penerima> <kode>
+/*/config.js
+/*/private/*
+!/*/private/*.enc
+__pycache__/
