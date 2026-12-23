@@ -96,5 +96,8 @@ Fitur yang sudah ada dan bisa diatur dari config:
 
 ## 8. Status per 23 Des 2026
 
-- Kado pertama sudah lengkap di branch `claude/dazzling-brown-mdqlbl` (sudah dites, menunggu "acc" untuk di-merge ke `main`).
-- **Kalau belum di-merge**, sesi baru (yang otomatis memakai branch `main`) harus checkout branch itu dulu untuk mendapatkan engine, `templates/`, dan dokumen ini.
+- **Kado pertama (folder `jie-cucu-d948a7/`) sudah di-acc dan di-merge ke `main`.** GitHub Pages memakai branch `main`.
+- **Kado berikutnya: koko sepupu pengirim (voucher refleksi).** Tema dan konteks personalnya akan diceritakan pengirim di chat baru.
+  - Langkah chat baru: baca dokumen ini, dengarkan cerita pengirim, ajukan pertanyaan dari checklist bagian 7 yang belum terjawab, usulkan opsi tema/variasi cerita, lalu eksekusi.
+  - Kerjakan di branch `claude/...` sendiri. Merge ke `main` hanya setelah pengirim bilang "acc".
+  - Setelah selesai, perbarui bagian ini (status kado Koko) **tanpa data pribadi**.
