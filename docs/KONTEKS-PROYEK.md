@@ -41,7 +41,7 @@
 
 Fitur yang sudah ada dan bisa diatur dari config:
 - Placeholder teks: `{days}` `{name}` `{short}` `{sender}` `{brand}` `{courier}` `{destination}`.
-- Voucher: `recommended`, `icon` (`lotus`/`foot`/`stones`), `color`/`colorLight`, `note`, `duration`.
+- Voucher: `recommended`, `icon` (`lotus`/`foot`/`stones`/`star`), `color`/`colorLight`, `note`, `duration`, `custom` (penerima menulis sendiri tempatnya).
 - Override gambar panda (`art`) dan musik (`music`) per penerima.
 - Uji coba: `?fast=1` (cepat), `?scene=<nama>` (lompat adegan), `?debug=1` (info musik).
 
@@ -99,5 +99,5 @@ Fitur yang sudah ada dan bisa diatur dari config:
 - **Kado pertama (folder `jie-cucu-d948a7/`) sudah di-acc dan di-merge ke `main`.** GitHub Pages memakai branch `main`.
 - **Kado kedua (folder `duo-31465a/`): kado couple, 1 link untuk 2 orang. Belum di-acc.**
   - Tema sekuel: kurir nyasar dari BSD ke Bandung. Cara kerja mode couple ada di `BIKIN-KADO-BARU.md`.
-  - Yang belum: tempat, durasi, dan masa berlaku voucher (menunggu riset pengirim), lalu review pengirim.
+  - Yang belum: masa berlaku voucher dan konfirmasi pengirim ke tempat pijatnya, lalu review pengirim.
   - Merge ke `main` hanya setelah pengirim bilang "acc". QR baru bisa dibuka setelah merge.

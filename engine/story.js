@@ -331,11 +331,12 @@
 
   function aliveFn() { var my = token; return function () { return my === token; }; }
 
-  function sheet(title, body, actions) {
+  function sheet(title, body, actions, extra) {
     var ov = h("div", { class: "sheet-ov" });
     var box = h("div", { class: "sheet", role: "dialog", "aria-modal": "true" },
       h("h3", null, title),
       body ? h("p", { class: "muted" }, body) : null,
+      extra || null,
       h("div", { class: "sheet-actions" }, actions.map(function (a) {
         return h("button", { class: "btn " + (a.cls || "soft"), onclick: function () { ov.remove(); if (a.on) a.on(); } }, a.label);
       })));
@@ -633,7 +634,9 @@
       '<ellipse cx="33" cy="29.5" rx="11" ry="5.5" style="fill:var(--vc)" opacity=".62"/>' +
       '<path d="M34 24c5-11 15-13 20-11-3 8-11 12-20 11z" fill="#4caf72"/>' +
       '<path d="M34 24c6-4 11-7 18-10" stroke="#2f8a55" stroke-width="1.6" fill="none"/>' +
-      '<path d="M18 20c-2-3 2-5 0-8M24 17c-2-3 2-5 0-8" style="stroke:var(--vc)" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".45"/></svg>'
+      '<path d="M18 20c-2-3 2-5 0-8M24 17c-2-3 2-5 0-8" style="stroke:var(--vc)" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".45"/></svg>',
+    star: '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+      '<path d="M32 7l7.6 16 17.4 2.3-12.8 12 3.2 17.4L32 46.200l-15.400 8.500 3.200-17.400L7 25.300 24.400 23z" style="fill:var(--vc)" stroke-linejoin="round"/></svg>'
   };
   function vstyle(v) { return "--vc:" + (v.color || "#f26b2a") + ";--vc-l:" + (v.colorLight || "#ffe7d6"); }
   function vicon(v, cls) { return h("span", { class: cls || "v-icon", html: VICON[v.icon] || VICON.lotus }); }
@@ -645,6 +648,7 @@
       return h("button", {
         class: "voucher" + (v.recommended ? " rec" : ""), style: vstyle(v), onclick: function () {
           sfx.pop();
+          if (v.custom) return askPlace(v);
           var note = v.recommended || !rec
             ? "Kalau berubah pikiran, pilihan masih bisa diganti."
             : fmt(C.recommendNote || "", { rec: rec.title });
@@ -666,6 +670,23 @@
             v.place ? null : h("i", null, "Tempat menyusul"))),
         h("span", { class: "v-go" }, "›"));
     }));
+  }
+
+  // voucher dengan tempat bebas: penerima menulis sendiri tempat langganannya (boleh dikosongkan)
+  function askPlace(v) {
+    var input = h("input", {
+      class: "place-input", type: "text", maxlength: 60, autocomplete: "off",
+      "aria-label": fmt(v.custom.label), placeholder: fmt(v.custom.placeholder)
+    });
+    input.value = store.get().place || "";
+    sheet(fmt(v.custom.label), fmt(v.custom.body), [
+      { label: "Ya, pilih ini", cls: "primary", on: function () { store.set({ place: input.value.trim() }); claim(v.id, true); } },
+      { label: "Lihat yang lain dulu", cls: "ghost" }
+    ], input);
+  }
+
+  function placeOf(v) {
+    return v.custom ? store.get().place || fmt(v.custom.empty) : v.place;
   }
 
   function reveal(celebrate) {
@@ -723,7 +744,7 @@
         h("p", { class: "muted" }, fmt(v.desc)),
         h("dl", { class: "meta" },
           v.duration ? [h("dt", null, "Durasi"), h("dd", null, v.duration)] : null,
-          h("dt", null, "Tempat"), h("dd", null, v.place || "Segera diinfokan"),
+          h("dt", null, "Tempat"), h("dd", null, placeOf(v) || "Segera diinfokan"),
           v.note ? [h("dt", null, "Catatan"), h("dd", null, v.note)] : null,
           h("dt", null, "Untuk"), h("dd", null, PAIR ? PAIR.names : C.recipient.name),
           h("dt", null, "Dari"), h("dd", null, C.sender.name),
@@ -743,7 +764,7 @@
       return;
     }
 
-    var text = fmt(C.claim.waText, { voucher: v.title, code: PAIR ? PAIR.mine + " + " + PAIR.partner : st.code });
+    var text = fmt(C.claim.waText, { voucher: v.title, place: placeOf(v) || "", code: PAIR ? PAIR.mine + " + " + PAIR.partner : st.code });
     // Tanpa nomor: WhatsApp terbuka dan penerima memilih kontak pengirim sendiri,
     // jadi nomor pengirim tidak pernah tersimpan di website ini.
     var waNumber = C.sender.whatsapp ? C.sender.whatsapp : "";

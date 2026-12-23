@@ -361,3 +361,5 @@ img.art { display: block; width: 100%; height: auto; -webkit-user-select: none; 
 .bill-total { display: flex; justify-content: space-between; gap: 16px; border-top: 2px dashed var(--line); padding-top: 10px; }
 .bill-total b { text-align: right; }
 .bill-stamp { width: max-content; max-width: 100%; margin: 14px auto 2px; padding: 4px 14px; border: 3px solid var(--red); border-radius: 8px; color: var(--red); font-weight: 900; letter-spacing: .06em; transform: rotate(-4deg); }
+.place-input { display: block; width: 100%; margin: 12px 0 4px; padding: 13px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 16px; font-weight: 700; }
+.place-input:focus { outline: 0; border-color: var(--o); }
