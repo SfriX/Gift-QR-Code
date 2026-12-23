@@ -101,3 +101,13 @@ Fitur yang sudah ada dan bisa diatur dari config:
   - Langkah chat baru: baca dokumen ini, dengarkan cerita pengirim, ajukan pertanyaan dari checklist bagian 7 yang belum terjawab, usulkan opsi tema/variasi cerita, lalu eksekusi.
   - Kerjakan di branch `claude/...` sendiri. Merge ke `main` hanya setelah pengirim bilang "acc".
   - Setelah selesai, perbarui bagian ini (status kado Koko) **tanpa data pribadi**.
+
+## 9. Cara mengirim link tanpa terkesan scam
+
+Modus penipuan "kurir paket" lewat WhatsApp marak di Indonesia (file APK, minta OTP, minta data). Kalau link kado dikirim dari nomor asing dengan gaya kurir, penerima bisa curiga, memblokir, atau melaporkan nomornya. Prinsip yang disepakati:
+
+- **Kartu fisik dengan QR** adalah cara paling aman. Kalau lewat WA, sertakan **petunjuk yang hanya keluarga tahu**: sapaan keluarga (Ko/Jie), nama anak, inside joke, dan gaya ketik khas pengirim ("wkwk").
+- **Jangan pernah** kirim file (APK/PDF), link pendek (bit.ly), atau permintaan transfer/OTP. Pakai link `github.io` utuh.
+- Jelaskan bahwa kode verifikasi **hanya dicek di HP penerima** dan tidak dikirim ke mana pun.
+- **Konfirmasi lewat jalur kedua:** beberapa menit kemudian, pengirim menyapa dari nomor pribadinya ("udah terima paket dari STX belum? wkwk").
+- Kalau memakai nomor bisnis, pastikan nama profilnya tidak bertentangan dengan cerita. Lebih bagus lagi kalau bisnis itu dikenal penerima sebagai milik pengirim.
