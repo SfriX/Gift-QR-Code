@@ -37,7 +37,7 @@
 | `assets/panda/*.webp` | Pose panda: walk, sad, happy, face (dipotong dari gambar Gemini via `tools/cutout.py`). |
 | `assets/music/*.mp3` | Musik orisinal: main, calm, birthday (dibuat via `tools/compose_music.py`). |
 | `tools/lock.js` | Kunci/buka isi kado: `node tools/lock.js lock|unlock <folder> <kode>`. |
-| `qr/` | Gambar QR tiap penerima (error correction level H). |
+| `qr/` | Gambar QR tiap penerima (level H, logo STX di tengah; versi `-polos` tanpa logo). Dibuat dengan `tools/qr_logo.py`. |
 
 Fitur yang sudah ada dan bisa diatur dari config:
 - Placeholder teks: `{days}` `{name}` `{short}` `{sender}` `{brand}` `{courier}` `{destination}`.
@@ -91,7 +91,7 @@ Fitur yang sudah ada dan bisa diatur dari config:
 2. Buat folder `nama-<acak>`. Salin `templates/index.html` dan `templates/config.example.js` (sebagai `config.js`), lalu isi.
 3. Uji di HP emulasi (`?fast=1`, cek semua adegan, cek dark mode).
 4. `node tools/lock.js lock <folder> <kode>`, lalu pastikan hanya `.enc` yang ikut commit.
-5. Buat QR (level H), lalu cek QR bisa di-scan.
+5. Buat QR dengan `tools/qr_logo.py` (level H, logo STX di tengah, otomatis diuji bisa di-scan).
 6. Push ke branch kerja → pengirim review → "acc" → merge ke `main`.
 
 ## 8. Status per 23 Des 2026

@@ -44,7 +44,7 @@ node tools/lock.js lock   <folder-penerima> <kode>   # kunci lagi sebelum commit
    - `voucherCodePrefix`: misal `STX-KB`.
 3. **Edit `index.html`**: ganti nama di `<title>` dan `og:title`.
 4. **Kunci** dengan kode baru: `node tools/lock.js lock <folder> <kode>`. Bagian `gate` (teks layar verifikasi) dan `courier` tetap terbaca publik, jadi jangan tulis kode di sana.
-5. **Buat QR** untuk link `https://sfrix.github.io/Gift-QR-Code/<nama-folder>/` (minta Claude, atau pakai generator QR apa saja dengan *error correction* level H).
+5. **Buat QR** dengan logo STX di tengah: `python3 tools/qr_logo.py https://sfrix.github.io/Gift-QR-Code/<nama-folder>/ qr/<nama-folder>.png` (tambah `--polos` untuk versi tanpa logo). Skrip ini otomatis menguji QR bisa dibaca.
 6. **Uji** pakai checklist di PRD (`private/PRD.md`, buka dengan `unlock`).
 
 ## Trik uji coba
