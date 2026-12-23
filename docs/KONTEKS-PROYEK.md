@@ -97,7 +97,7 @@ Fitur yang sudah ada dan bisa diatur dari config:
 ## 8. Status per 23 Des 2026
 
 - **Kado pertama (folder `jie-cucu-d948a7/`) sudah di-acc dan di-merge ke `main`.** GitHub Pages memakai branch `main`.
-- **Kado kedua (folder `duo-31465a/`): kado couple, 1 link untuk 2 orang. Belum di-acc.**
+- **Kado kedua (folder `duo-31465a/`): kado couple, 1 link untuk 2 orang. Sudah di-acc dan di-merge ke `main`.**
   - Tema sekuel: kurir nyasar dari BSD ke Bandung. Cara kerja mode couple ada di `BIKIN-KADO-BARU.md`.
-  - Yang belum: konfirmasi pengirim ke tempat pijatnya, lalu review pengirim.
-  - Merge ke `main` hanya setelah pengirim bilang "acc". QR baru bisa dibuka setelah merge.
+  - Pengirim masih perlu konfirmasi ke tempat pijatnya (dua terapis bersamaan, harga akhir).
+- **Tes QR sebelum acc:** pengirim bisa mengarahkan *Settings → Pages → Branch* ke branch kerja sementara, lalu mengembalikannya ke `main`.
