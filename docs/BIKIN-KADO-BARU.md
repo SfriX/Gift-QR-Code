@@ -17,8 +17,9 @@ Gift-QR-Code/
 │   └── foto/             ← foto opsional
 ├── assets/               ← panda (WebP) & musik orisinal
 ├── tools/                ← lock.js (kunci/buka), compose_music.py, cutout.py
+├── templates/            ← config.example.js & index.html bersih untuk kado baru
 ├── qr/                   ← gambar QR tiap penerima
-└── docs/                 ← panduan
+└── docs/                 ← panduan & KONTEKS-PROYEK.md (bekal chat baru)
 ```
 
 ## Kunci & buka isi kado
@@ -32,7 +33,7 @@ node tools/lock.js lock   <folder-penerima> <kode>   # kunci lagi sebelum commit
 
 ## Langkah membuat kado baru
 
-1. **Salin folder** `jie-cucu-d948a7` lalu ganti namanya jadi `nama-orang-<6 karakter acak>`, misalnya `koko-budi-7f2a91`. Karakter acak itu yang bikin link-nya sulit ditebak. Buka dulu isinya dengan `unlock` (pakai kode kado Jie), lalu hapus `config.enc.js` dan isi `private/` milik Jie dari folder baru.
+1. **Buat folder baru** `nama-orang-<6 karakter acak>`, misalnya `koko-budi-7f2a91`. Karakter acak itu yang bikin link-nya sulit ditebak. Salin `templates/index.html` ke folder itu, dan `templates/config.example.js` sebagai `config.js`. Semua teks berhuruf KAPITAL di contoh adalah bagian yang wajib diganti.
 2. **Edit `config.js`** di folder baru:
    - `recipient`: nama dan panggilan.
    - `birthday`: tanggal ultah (format `2026-08-17`).
