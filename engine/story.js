@@ -12,7 +12,8 @@
 
   var params = new URLSearchParams(location.search);
   var SPEED = params.has("fast") ? 0.05 : 1; // ?fast=1 hanya untuk uji coba
-  var KEY = "gift:" + location.pathname;
+  var KEY = "gift:" + location.pathname + (C.id ? ":" + C.id : ""); // id: kado couple, 1 link untuk 2 orang
+  var PAIR = C.pair || null; // kado couple: tiket dibelah dua + easter egg (lihat docs/BIKIN-KADO-BARU.md)
   var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- utilitas ---------- */
@@ -385,8 +386,15 @@
       h("p", { class: "muted" }, fmt(C.intro.subtitle)),
       h("button", { class: "btn primary", onclick: function () { sfx.resume(); music.play("main", 1.5); sfx.pop(); tracking(); } }, "Lacak Paket"),
       st.choice ? h("button", { class: "btn ghost", onclick: function () { sfx.resume(); music.play("main", 1.5); claim(st.choice); } }, "Langsung ke voucher saya") : null,
-      h("p", { class: "hint" }, "Nyalakan suara HP untuk pengalaman terbaik")
+      h("p", { class: "hint" }, "Nyalakan suara HP untuk pengalaman terbaik"),
+      PAIR ? h("button", { class: "linkish", onclick: switchRecipient }, fmt("Bukan {short}? Ganti penerima")) : null
     ));
+  }
+
+  // kado couple: dua orang bisa bergantian memakai HP yang sama
+  function switchRecipient() {
+    try { localStorage.removeItem(CODE_KEY); } catch (e) { /* mode privat */ }
+    location.reload();
   }
 
   /* ---------- adegan 1: lacak paket ---------- */
@@ -708,7 +716,7 @@
     if (fresh) { sfx.chime(); confetti(90); }
 
     var ticket = h("div", { class: "ticket", style: vstyle(v) },
-      h("div", { class: "t-head" }, h("span", null, C.courier.brand), h("b", null, "VOUCHER ME-TIME")),
+      h("div", { class: "t-head" }, h("span", null, C.courier.brand), h("b", null, C.claim.ticketTitle || "VOUCHER ME-TIME")),
       h("div", { class: "t-body" },
         vicon(v, "v-icon big"),
         h("h2", null, v.title),
@@ -717,15 +725,25 @@
           v.duration ? [h("dt", null, "Durasi"), h("dd", null, v.duration)] : null,
           h("dt", null, "Tempat"), h("dd", null, v.place || "Segera diinfokan"),
           v.note ? [h("dt", null, "Catatan"), h("dd", null, v.note)] : null,
-          h("dt", null, "Untuk"), h("dd", null, C.recipient.name),
+          h("dt", null, "Untuk"), h("dd", null, PAIR ? PAIR.names : C.recipient.name),
           h("dt", null, "Dari"), h("dd", null, C.sender.name),
           C.claim.validUntil ? [h("dt", null, "Berlaku s.d."), h("dd", null, C.claim.validUntil)] : null)),
       h("div", { class: "t-cut" }),
-      h("div", { class: "t-foot" }, h("small", null, "Kode voucher"), h("div", { class: "t-code" }, st.code)));
+      PAIR ? halves(!!st.paired)
+        : h("div", { class: "t-foot" }, h("small", null, "Kode voucher"), h("div", { class: "t-code" }, st.code)));
 
     s.append(h("p", { class: "eyebrow" }, "Voucher Pilihan Mu"), ticket);
 
-    var text = fmt(C.claim.waText, { voucher: v.title, code: st.code });
+    if (PAIR && !st.paired) {
+      s.append(
+        h("p", { class: "muted small center" }, fmt(PAIR.halfNote)),
+        h("button", { class: "btn primary", onclick: closing }, "Lanjut ➜"),
+        h("button", { class: "btn soft", onclick: pairUp }, fmt(PAIR.button)),
+        h("button", { class: "btn ghost", onclick: picker }, "Ganti pilihan"));
+      return;
+    }
+
+    var text = fmt(C.claim.waText, { voucher: v.title, code: PAIR ? PAIR.mine + " + " + PAIR.partner : st.code });
     // Tanpa nomor: WhatsApp terbuka dan penerima memilih kontak pengirim sendiri,
     // jadi nomor pengirim tidak pernah tersimpan di website ini.
     var waNumber = C.sender.whatsapp ? C.sender.whatsapp : "";
@@ -735,8 +753,75 @@
     }, fmt(C.claim.button || "Klaim via WhatsApp")));
     s.append(
       h("p", { class: "muted small center" }, fmt(C.claim.note)),
-      h("button", { class: "btn soft", onclick: closing }, "Lanjut ➜"),
+      PAIR ? h("button", { class: "btn soft", onclick: egg }, fmt(PAIR.eggAgain))
+        : h("button", { class: "btn soft", onclick: closing }, "Lanjut ➜"),
       h("button", { class: "btn ghost", onclick: picker }, "Ganti pilihan"));
+  }
+
+  /* ---------- kado couple: gabungkan kode pasangan, lalu easter egg ---------- */
+
+  function halves(joined) {
+    return h("div", { class: "t-foot t-halves" + (joined ? " joined" : "") },
+      h("div", null, h("small", null, fmt("Kode {short}")), h("div", { class: "t-code" }, PAIR.mine)),
+      h("div", null, h("small", null, "Kode " + PAIR.partnerShort),
+        h("div", { class: "t-code" + (joined ? "" : " missing") }, joined ? PAIR.partner : "? ? ?")));
+  }
+
+  function pairUp() {
+    var s = scene(5, "pair center");
+    var tries = 0;
+    function norm(x) { return x.toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+    var msg = h("p", { class: "gate-msg", "aria-live": "polite" }, "");
+    var input = h("input", {
+      class: "pair-input", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false",
+      maxlength: 20, "aria-label": "Kode " + PAIR.partnerShort, placeholder: "Kode " + PAIR.partnerShort
+    });
+    var form = h("form", { onsubmit: function (e) {
+      e.preventDefault();
+      var v = norm(input.value);
+      if (!v) return;
+      if (v === norm(PAIR.partner)) {
+        input.blur();
+        store.set({ paired: true });
+        sfx.chime(); music.jingle(); confetti(200);
+        egg();
+        return;
+      }
+      msg.textContent = fmt(v === norm(PAIR.mine) ? PAIR.own : PAIR.wrong[Math.min(tries++, PAIR.wrong.length - 1)]);
+      sfx.thud();
+      input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake");
+      input.select();
+    } }, input, msg, h("button", { class: "btn primary", type: "submit" }, "Gabungkan"));
+    s.append(
+      h("div", { class: "closing-art", html: SVG.happy }),
+      h("p", { class: "eyebrow" }, "Satu rahasia lagi"),
+      h("h2", null, fmt(PAIR.title)),
+      h("p", { class: "muted" }, fmt(PAIR.body)),
+      h("div", { class: "card my-code" }, h("small", null, fmt("Kode rahasia {short}")), h("b", null, PAIR.mine)),
+      form,
+      h("button", { class: "btn ghost", onclick: function () { claim(store.get().choice); } }, "Lihat tiket saya"));
+  }
+
+  function egg() {
+    var E = PAIR.egg;
+    var s = scene(5, "egg");
+    s.append(
+      h("div", { class: "center" },
+        h("p", { class: "eyebrow" }, fmt(E.eyebrow)),
+        h("h1", null, fmt(E.title)),
+        h("p", { class: "muted" }, fmt(E.subtitle))),
+      h("div", { class: "card bill" },
+        h("div", { class: "bill-head" }, h("b", null, fmt(E.bill.title)), h("small", null, fmt(E.bill.meta))),
+        h("dl", null, E.bill.rows.map(function (row) {
+          return h("div", null, h("dt", null, fmt(row[0])), h("dd", null, fmt(row[1])));
+        })),
+        h("div", { class: "bill-total" }, h("span", null, fmt(E.bill.total[0])), h("b", null, fmt(E.bill.total[1]))),
+        h("div", { class: "bill-stamp" }, fmt(E.bill.stamp))),
+      h("div", { class: "card wish" },
+        E.message.map(function (w) { return h("p", null, fmt(w)); }),
+        h("p", { class: "sign" }, fmt(C.reveal.signoff))),
+      h("button", { class: "btn primary", onclick: function () { claim(store.get().choice); } }, "Lihat tiket lengkap"),
+      h("button", { class: "btn ghost", onclick: intro }, "Ulangi dari awal"));
   }
 
   /* ---------- adegan 8: penutup (rating kurir) ---------- */
@@ -763,6 +848,7 @@
               sfx.chime(); confetti(120);
               after.innerHTML = "";
               after.append(
+                PAIR ? h("button", { class: "btn primary", onclick: store.get().paired ? egg : pairUp }, fmt(store.get().paired ? PAIR.eggAgain : PAIR.button)) : "",
                 h("button", { class: "btn soft", onclick: function () { claim(store.get().choice); } }, "Lihat Voucher Saya"),
                 h("button", { class: "btn ghost", onclick: intro }, "Ulangi dari awal"));
             }
@@ -781,7 +867,8 @@
 
   var jump = {
     tracking: tracking, door: door, chat: chat, parcel: parcel, breathe: breathe,
-    reveal: function () { reveal(true); }, claim: function () { claim(C.vouchers[0].id); }, closing: closing
+    reveal: function () { reveal(true); }, claim: function () { claim(C.vouchers[0].id); }, closing: closing,
+    pair: PAIR && pairUp, egg: PAIR && egg
   }[params.get("scene")];
   (jump || intro)();
   }
@@ -812,17 +899,27 @@
     return u;
   }
 
-  function openBox(code) {
+  // Kado couple punya beberapa kotak (L.boxes), satu per orang: kode menentukan kotak mana yang terbuka.
+  function openAny(code) {
+    var list = L.boxes || [L];
+    return Promise.all(list.map(function (box) {
+      return openBox(box, code).catch(function () { return null; });
+    })).then(function (texts) {
+      var src = texts.filter(function (x) { return x !== null; })[0];
+      if (src === undefined) throw new Error("kode salah");
+      (new Function(src))(); // mendefinisikan window.GIFT
+      return window.GIFT;
+    });
+  }
+
+  function openBox(L, code) {
     return crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"])
       .then(function (base) {
         return crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(L.salt), iterations: L.iter, hash: "SHA-256" },
           base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       })
       .then(function (key) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(L.iv) }, key, bytes(L.data)); })
-      .then(function (buf) {
-        (new Function(new TextDecoder().decode(buf)))(); // mendefinisikan window.GIFT
-        return window.GIFT;
-      });
+      .then(function (buf) { return new TextDecoder().decode(buf); });
   }
 
   function start(C) { root.innerHTML = ""; run(C); }
@@ -861,7 +958,7 @@
       var code = input.value;
       if (code.length !== n || busy) return;
       busy = true; btn.textContent = "Memeriksa…"; paint();
-      openBox(code).then(function (C) {
+      openAny(code).then(function (C) {
         try { localStorage.setItem(CODE_KEY, code); } catch (e) { /* mode privat */ }
         msg.className = "gate-msg ok";
         msg.textContent = t(G.ok || "Terverifikasi.");
@@ -911,7 +1008,7 @@
     } else {
       var saved = null;
       try { saved = localStorage.getItem(CODE_KEY); } catch (e) { /* mode privat */ }
-      if (saved) openBox(saved).then(start, function () {
+      if (saved) openAny(saved).then(start, function () {
         try { localStorage.removeItem(CODE_KEY); } catch (e) { /* abaikan */ }
         gate();
       });

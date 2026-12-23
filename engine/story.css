@@ -337,3 +337,27 @@ img.art { display: block; width: 100%; height: auto; -webkit-user-select: none; 
 .gate-msg.ok { color: #1a9a5a; }
 .btn:disabled { opacity: .45; box-shadow: none; }
 @keyframes shake2 { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+/* ---------- kado couple: tiket dibelah dua & easter egg ---------- */
+.linkish { background: none; border: 0; padding: 10px; margin-top: 4px; font-size: 13px; color: var(--muted); text-decoration: underline; }
+.t-halves { display: grid; grid-template-columns: 1fr 1fr; }
+.t-halves > div { min-width: 0; padding: 0 6px; }
+.t-halves > div + div { border-left: 2px dashed var(--line); }
+.t-halves .t-code { font-size: 18px; letter-spacing: .04em; }
+.t-halves .missing { opacity: .35; }
+.pair-input { display: block; width: 100%; margin-top: 16px; padding: 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 20px; font-weight: 900; text-align: center; text-transform: uppercase; letter-spacing: .08em; }
+.pair-input::placeholder { font-size: 16px; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.pair-input:focus { outline: 0; border-color: var(--o); box-shadow: 0 0 0 4px rgba(242, 107, 42, .15); }
+.pair-input.shake { animation: shake2 .4s; }
+.my-code small { display: block; color: var(--muted); }
+.my-code b { font-size: 26px; font-weight: 900; letter-spacing: .1em; color: var(--o-d); }
+.bill { margin: 14px 0; }
+.bill-head { border-bottom: 2px dashed var(--line); padding-bottom: 10px; }
+.bill-head b, .bill-head small { display: block; }
+.bill-head small { color: var(--muted); }
+.bill dl { margin: 10px 0; font-size: 14.5px; }
+.bill dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
+.bill dd { margin: 0; font-weight: 800; text-align: right; }
+.bill-total { display: flex; justify-content: space-between; gap: 16px; border-top: 2px dashed var(--line); padding-top: 10px; }
+.bill-total b { text-align: right; }
+.bill-stamp { width: max-content; max-width: 100%; margin: 14px auto 2px; padding: 4px 14px; border: 3px solid var(--red); border-radius: 8px; color: var(--red); font-weight: 900; letter-spacing: .06em; transform: rotate(-4deg); }

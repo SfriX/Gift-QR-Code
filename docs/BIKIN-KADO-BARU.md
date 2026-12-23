@@ -47,12 +47,28 @@ node tools/lock.js lock   <folder-penerima> <kode>   # kunci lagi sebelum commit
 5. **Buat QR** untuk link `https://sfrix.github.io/Gift-QR-Code/<nama-folder>/` (minta Claude, atau pakai generator QR apa saja dengan *error correction* level H).
 6. **Uji** pakai checklist di PRD (`private/PRD.md`, buka dengan `unlock`).
 
+## Kado couple (1 link, 2 kode)
+
+Satu QR untuk dua orang: kode yang dimasukkan menentukan cerita siapa yang terbuka.
+
+- `config.js` mendefinisikan `window.GIFTS = { <id>: {...}, <id>: {...} }`, bukan `window.GIFT`. Bagian `gate` dan `courier` harus sama untuk keduanya.
+- Tiap orang punya bagian `pair`: `names`, `partnerShort`, `mine` (kode rahasianya), `partner` (kode pasangannya), teks-teks layar, dan `egg` (easter egg).
+- Tiket tampil setengah. Setelah kode pasangan dimasukkan, tiket jadi lengkap, tombol WhatsApp muncul, dan easter egg terbuka.
+- Kunci dan buka dengan dua kode sekaligus:
+
+```
+node tools/lock.js lock   <folder> <id>=<kode> <id>=<kode>
+node tools/lock.js unlock <folder> <id>=<kode> <id>=<kode>
+```
+
+Contoh lengkapnya didapat dengan `unlock` folder kado couple yang sudah ada.
+
 ## Trik uji coba
 
 Tambahkan di belakang link:
 - `?fast=1`: semua jeda dipercepat 20×.
 - Kode tersimpan di HP setelah benar sekali. Untuk melihat layar verifikasi lagi, buka di jendela penyamaran (incognito).
-- `?scene=chat` (atau `tracking`, `door`, `parcel`, `breathe`, `reveal`, `claim`, `closing`): langsung lompat ke adegan tertentu.
+- `?scene=chat` (atau `tracking`, `door`, `parcel`, `breathe`, `reveal`, `claim`, `closing`; khusus couple: `pair`, `egg`): langsung lompat ke adegan tertentu.
 
 ## Kode pintasan di teks
 

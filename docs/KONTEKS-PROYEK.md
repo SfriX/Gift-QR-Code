@@ -97,7 +97,7 @@ Fitur yang sudah ada dan bisa diatur dari config:
 ## 8. Status per 23 Des 2026
 
 - **Kado pertama (folder `jie-cucu-d948a7/`) sudah di-acc dan di-merge ke `main`.** GitHub Pages memakai branch `main`.
-- **Kado berikutnya: koko sepupu pengirim (voucher refleksi).** Tema dan konteks personalnya akan diceritakan pengirim di chat baru.
-  - Langkah chat baru: baca dokumen ini, dengarkan cerita pengirim, ajukan pertanyaan dari checklist bagian 7 yang belum terjawab, usulkan opsi tema/variasi cerita, lalu eksekusi.
-  - Kerjakan di branch `claude/...` sendiri. Merge ke `main` hanya setelah pengirim bilang "acc".
-  - Setelah selesai, perbarui bagian ini (status kado Koko) **tanpa data pribadi**.
+- **Kado kedua (folder `duo-31465a/`): kado couple, 1 link untuk 2 orang. Belum di-acc.**
+  - Tema sekuel: kurir nyasar dari BSD ke Bandung. Cara kerja mode couple ada di `BIKIN-KADO-BARU.md`.
+  - Yang belum: tempat, durasi, dan masa berlaku voucher (menunggu riset pengirim), lalu review pengirim.
+  - Merge ke `main` hanya setelah pengirim bilang "acc". QR baru bisa dibuka setelah merge.
